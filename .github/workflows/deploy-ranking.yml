@@ -1,15 +1,6 @@
 name: Deploy public ranking API
 
 on:
-  push:
-    branches:
-      - main
-      - master
-    paths:
-      - "src/**"
-      - "migrations/**"
-      - "wrangler.toml"
-      - ".github/workflows/deploy-ranking.yml"
   workflow_dispatch:
 
 permissions:
