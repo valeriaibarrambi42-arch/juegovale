@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "Memoria — Juego de animales",
+  "short_name": "Memoria",
+  "description": "Un juego de memoria con parejas de animales.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f5f2eb",
+  "theme_color": "#f5f2eb",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

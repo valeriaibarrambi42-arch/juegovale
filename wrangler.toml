@@ -1,0 +1,10 @@
+name = "memoria-ranking"
+main = "src/worker.js"
+compatibility_date = "2026-11-26"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "memoria-ranking"
+database_id = "REEMPLAZAR_CON_EL_ID_DE_D1"
+migrations_dir = "migrations"

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f2eb" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Memoria" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>Memoria — Juego de parejas</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="api-config.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="game">
+      <header class="page-header">
+        <p class="eyebrow">UN MOMENTO PARA JUGAR</p>
+        <h1>Memoria<span>.</span></h1>
+        <p class="intro">Encuentra todas las parejas. ¿Cuántas jugadas necesitarás?</p>
+        <div class="player-field">
+          <label for="player-name">Tu apodo para el ranking público</label>
+          <input
+            id="player-name"
+            name="nickname"
+            type="text"
+            minlength="2"
+            maxlength="20"
+            autocomplete="nickname"
+            placeholder="Ej.: GatoVeloz"
+            aria-describedby="player-hint"
+          />
+          <span id="player-hint">Solo se guardará el apodo, las jugadas y el tiempo.</span>
+        </div>
+        <button class="install-button" id="install-app" type="button" hidden>
+          Instalar juego
+        </button>
+      </header>
+
+      <section class="game-panel" aria-label="Juego de memoria">
+        <div class="game-toolbar">
+          <div class="stats" aria-label="Estadísticas de la partida">
+            <div class="stat">
+              <span class="stat-label">JUGADAS</span>
+              <strong id="moves">0</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">TIEMPO</span>
+              <strong id="timer">00:00</strong>
+            </div>
+          </div>
+          <button class="restart-button" id="restart" type="button">
+            <span aria-hidden="true">↻</span> Reiniciar
+          </button>
+        </div>
+
+        <p class="game-message" id="message" aria-live="polite">
+          Preparando las cartas…
+        </p>
+        <div class="card-grid" id="card-grid" aria-label="Cartas"></div>
+        <p class="save-note" id="save-note">Tu progreso se guarda automáticamente en este dispositivo.</p>
+      </section>
+
+      <section class="history-panel" aria-labelledby="history-title">
+        <div class="history-heading">
+          <div>
+            <p class="eyebrow">TODOS LOS JUGADORES</p>
+            <h2 id="history-title">Ranking global</h2>
+          </div>
+          <button class="refresh-button" id="refresh-ranking" type="button">Actualizar</button>
+        </div>
+        <p class="ranking-status" id="ranking-status" aria-live="polite">
+          Conectando con el ranking…
+        </p>
+        <p class="ranking-caption">Ordenado por menos jugadas y luego menor tiempo.</p>
+        <ol class="history-list" id="history-list" aria-live="polite"></ol>
+      </section>
+
+      <footer>Hecho para jugar un ratito <span aria-hidden="true">✦</span></footer>
+    </main>
+  </body>
+</html>
